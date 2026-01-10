@@ -16,9 +16,9 @@ export const defaultContentPageLayout: PageLayout = {
     Component.PageTitle(),
     Component.Navigation({
       links: [
-        { name: "Writing", href: "/writing" },
-        { name: "Bookmarks", href: "/bookmarks" },
-        { name: "Notes", href: "/notes" },
+        { name: "Writing", href: "./writing" },
+        { name: "Bookmarks", href: "./bookmarks" },
+        { name: "Notes", href: "./notes" },
       ],
     }),
   ],
@@ -32,9 +32,9 @@ export const defaultListPageLayout: PageLayout = {
     Component.PageTitle(),
     Component.Navigation({
       links: [
-        { name: "Writing", href: "/writing" },
-        { name: "Bookmarks", href: "/bookmarks" },
-        { name: "Notes", href: "/notes" },
+        { name: "Writing", href: "./writing" },
+        { name: "Bookmarks", href: "./bookmarks" },
+        { name: "Notes", href: "./notes" },
       ],
     }),
   ],

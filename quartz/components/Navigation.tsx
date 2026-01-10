@@ -1,4 +1,6 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
+import { resolveRelative } from "../util/path"
+import { FullSlug } from "../util/path"
 
 interface NavLink {
   name: string
@@ -10,7 +12,7 @@ interface Options {
 }
 
 export default ((opts?: Options) => {
-  const Navigation: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
+  const Navigation: QuartzComponent = ({ fileData, displayClass }: QuartzComponentProps) => {
     const links = opts?.links ?? []
     return (
       <nav class={`nav-links ${displayClass ?? ""}`}>
@@ -32,7 +34,7 @@ export default ((opts?: Options) => {
           <ul>
             {links.map((link) => (
               <li>
-                <a href={link.href}>{link.name}</a>
+                <a href={resolveRelative(fileData.slug!, link.href as FullSlug)}>{link.name}</a>
               </li>
             ))}
           </ul>

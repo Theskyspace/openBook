@@ -20,24 +20,24 @@ I'm a developer and thinker. This is my digital garden where I share notes, idea
 
 <div class="section-header">
 <h2>Writing</h2>
-<a href="./writing">See all</a>
+<a href="writing">See all</a>
 </div>
 
 <ul class="post-list">
 <li>
 <span class="post-date">Jan 11, 2026</span>
-<a class="post-title" href="./writing/Serendipity">Serendipity</a>
+<a class="post-title" href="writing/Serendipity">Serendipity</a>
 </li>
 </ul>
 
 <div class="section-header">
 <h2>Notes</h2>
-<a href="./notes">See all</a>
+<a href="notes">See all</a>
 </div>
 
 <ul class="post-list">
 <li>
 <span class="post-date">Jan 11, 2026</span>
-<a class="post-title" href="./notes">Getting Started</a>
+<a class="post-title" href="notes">Getting Started</a>
 </li>
 </ul>

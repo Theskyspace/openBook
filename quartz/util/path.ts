@@ -169,7 +169,33 @@ export function pathToRoot(slug: FullSlug): RelativeURL {
 }
 
 export function resolveRelative(current: FullSlug, target: FullSlug | SimpleSlug): RelativeURL {
-  const res = joinSegments(pathToRoot(current), simplifySlug(target as FullSlug)) as RelativeURL
+  // Get parent directories
+  const currentSegments = current.split("/").filter((x) => x !== "")
+  const targetSlug = simplifySlug(target as FullSlug)
+  const targetSegments = targetSlug.split("/").filter((x) => x !== "")
+
+  // Handle root target (e.g., "/" or "")
+  if (targetSegments.length === 0) {
+    return pathToRoot(current)
+  }
+
+  // Get parent paths (everything except last segment)
+  const currentParent = currentSegments.slice(0, -1).join("/")
+  const targetParent = targetSegments.slice(0, -1).join("/")
+
+  // If target is the current page's own folder (e.g., writing/index -> writing)
+  if (targetSlug === currentParent) {
+    return "." as RelativeURL
+  }
+
+  // If same parent directory, use simple relative path (e.g., writing/index -> writing/Serendipity)
+  if (currentParent === targetParent) {
+    const targetFile = targetSegments[targetSegments.length - 1]
+    return ("./" + targetFile) as RelativeURL
+  }
+
+  // Otherwise, use the existing logic (go to root, then to target)
+  const res = joinSegments(pathToRoot(current), targetSlug) as RelativeURL
   return res
 }
 

@@ -122,8 +122,17 @@ async function _navigate(url: URL, isBack: boolean = false) {
 
   // delay setting the url until now
   // at this point everything is loaded so changing the url should resolve to the correct addresses
+  // Add trailing slash for folder pages to ensure consistent relative URL resolution
+  let finalUrl = url
+  const slug = getFullSlug(window)
+  if (slug.endsWith("/index") || (!slug.includes("/") && slug !== "index")) {
+    // This is a folder page, ensure trailing slash
+    if (!url.pathname.endsWith("/")) {
+      finalUrl = new URL(url.pathname + "/" + url.hash, url.origin)
+    }
+  }
   if (!isBack) {
-    history.pushState({}, "", url)
+    history.pushState({}, "", finalUrl)
   }
 
   notifyNav(getFullSlug(window))
@@ -188,6 +197,15 @@ function createRouter() {
 }
 
 createRouter()
+
+// Ensure folder pages have trailing slashes for proper relative URL resolution
+const initialSlug = getFullSlug(window)
+if (initialSlug.endsWith("/index") && !window.location.pathname.endsWith("/")) {
+  // This is a folder page without trailing slash - redirect to add it
+  const newUrl = window.location.pathname + "/" + window.location.hash
+  history.replaceState({}, "", newUrl)
+}
+
 notifyNav(getFullSlug(window))
 
 if (!customElements.get("route-announcer")) {

@@ -1,30 +1,260 @@
 @use "./base.scss";
 
-// Minimal theme customizations
+// Minimal, centered design
 
-// Cleaner typography
-article {
-  max-width: 720px;
+// Force dark mode and override light mode
+:root {
+  --light: #0a0a0a !important;
+  --lightgray: #1a1a1a !important;
+  --gray: #4a4a4a !important;
+  --darkgray: #b0b0b0 !important;
+  --dark: #e8e8e8 !important;
+  --secondary: #e8e8e8 !important;
+  --tertiary: #888888 !important;
+  --highlight: rgba(255, 255, 255, 0.05) !important;
 }
 
+// Hide dark mode toggle since we're always dark
+.darkmode {
+  display: none !important;
+}
+
+// Centered, minimal layout
+body {
+  background: var(--light);
+}
+
+.page {
+  max-width: 680px !important;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+// Hide sidebars completely
+.sidebar {
+  display: none !important;
+}
+
+// Remove grid layout, make it single column
+.page > #quartz-body {
+  display: block !important;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+// Clean typography
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
-// Subtle link styling
+h1 {
+  font-size: 1.5rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--darkgray);
+}
+
+// Body text
+p, li {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--darkgray);
+}
+
+// Links - subtle underline on hover
 a {
-  text-decoration: none;
+  color: var(--dark);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--gray);
+  text-underline-offset: 3px;
+
   &:hover {
-    text-decoration: underline;
+    color: var(--dark);
+    text-decoration-color: var(--dark);
+  }
+
+  &.internal {
+    background: none;
+    padding: 0;
   }
 }
 
-// Cleaner spacing
-.page-header {
-  margin-bottom: 2rem;
+// Social links style
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin: 1.5rem 0;
+
+  a {
+    color: var(--darkgray);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--dark);
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
 }
 
-// Minimal footer
+// Post list styling (like the screenshot)
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--lightgray);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .post-date {
+    color: var(--gray);
+    font-size: 0.9rem;
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+
+  .post-title {
+    color: var(--dark);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Section headers with "See all" link
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  a {
+    font-size: 0.85rem;
+    color: var(--gray);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--dark);
+    }
+
+    &::after {
+      content: " \2192";
+    }
+  }
+}
+
+// Image gallery grid
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+
+  img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin: 0;
+  }
+}
+
+// Footer minimal
 footer {
-  opacity: 0.7;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--lightgray);
+  opacity: 0.6;
+  font-size: 0.85rem;
+}
+
+// Hide unnecessary elements
+.page-header,
+.page-footer,
+.backlinks,
+.graph,
+.toc,
+.explorer,
+.search,
+.breadcrumbs,
+.content-meta,
+.tag-list {
+  display: none !important;
+}
+
+// Article styling
+article {
+  h1:first-child {
+    display: none; // Hide title, we'll show it in content
+  }
+}
+
+// Intro paragraph
+.intro {
+  margin-bottom: 2rem;
+
+  p {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+}
+
+// Code blocks
+pre {
+  background: var(--lightgray) !important;
+  border: none !important;
+}
+
+code {
+  background: var(--lightgray);
+}
+
+// Blockquotes
+blockquote {
+  border-left-color: var(--gray);
+  color: var(--gray);
+}
+
+// Mobile adjustments
+@media (max-width: 600px) {
+  .page {
+    padding: 2rem 1rem;
+  }
+
+  .post-list li {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .post-list .post-date {
+    min-width: unset;
+  }
 }

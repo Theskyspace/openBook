@@ -1,8 +1,8 @@
 @use "./base.scss";
 
-// Minimal, centered design
+// Minimal design with sidebar
 
-// Force dark mode and override light mode
+// Force dark mode
 :root {
   --light: #0a0a0a !important;
   --lightgray: #1a1a1a !important;
@@ -14,32 +14,91 @@
   --highlight: rgba(255, 255, 255, 0.05) !important;
 }
 
-// Hide dark mode toggle since we're always dark
-.darkmode {
-  display: none !important;
-}
-
-// Centered, minimal layout
 body {
   background: var(--light);
 }
 
+// Override the entire layout
 .page {
-  max-width: 680px !important;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+  padding: 3rem 2rem;
 }
 
-// Hide sidebars completely
-.sidebar {
+// Completely override the grid with flexbox
+.page > #quartz-body {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 4rem;
+  width: 100%;
+
+  // Reset all grid properties
+  grid-template-columns: unset !important;
+  grid-template-rows: unset !important;
+  grid-template-areas: unset !important;
+}
+
+// Left sidebar
+.sidebar.left {
+  display: flex !important;
+  flex-direction: column;
+  width: 120px;
+  min-width: 120px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 3rem;
+  height: fit-content;
+  padding: 0 !important;
+  gap: 1.5rem !important;
+}
+
+// Main content
+.center {
+  flex: 0 1 550px;
+  max-width: 550px;
+}
+
+// Hide right sidebar
+.sidebar.right {
   display: none !important;
 }
 
-// Remove grid layout, make it single column
-.page > #quartz-body {
-  display: block !important;
-  max-width: 680px;
-  margin: 0 auto;
+// Hide page header/footer areas
+.page-header,
+.page-footer {
+  display: none !important;
+}
+
+// Page title in sidebar
+.page-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+
+  a {
+    color: var(--dark);
+    text-decoration: none;
+  }
+}
+
+// Hide unnecessary elements
+.darkmode,
+footer,
+.backlinks,
+.graph,
+.toc,
+.explorer,
+.search,
+.breadcrumbs,
+.content-meta,
+.tag-list {
+  display: none !important;
+}
+
+// Hide external link icons
+a.external .external-icon {
+  display: none !important;
 }
 
 // Clean typography
@@ -67,7 +126,7 @@ p, li {
   color: var(--darkgray);
 }
 
-// Links - subtle underline on hover
+// Links
 a {
   color: var(--dark);
   font-weight: 400;
@@ -86,7 +145,7 @@ a {
   }
 }
 
-// Social links style
+// Social links
 .social-links {
   display: flex;
   gap: 1rem;
@@ -107,7 +166,7 @@ a {
   }
 }
 
-// Post list styling (like the screenshot)
+// Post list styling
 .post-list {
   list-style: none;
   padding: 0;
@@ -141,7 +200,7 @@ a {
   }
 }
 
-// Section headers with "See all" link
+// Section headers
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -171,60 +230,9 @@ a {
   }
 }
 
-// Image gallery grid
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 0.5rem;
-  margin: 1rem 0;
-
-  img {
-    width: 100%;
-    height: 100px;
-    object-fit: cover;
-    border-radius: 4px;
-    margin: 0;
-  }
-}
-
-// Footer minimal
-footer {
-  margin-top: 4rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--lightgray);
-  opacity: 0.6;
-  font-size: 0.85rem;
-}
-
-// Hide unnecessary elements
-.page-header,
-.page-footer,
-.backlinks,
-.graph,
-.toc,
-.explorer,
-.search,
-.breadcrumbs,
-.content-meta,
-.tag-list {
-  display: none !important;
-}
-
-// Article styling
-article {
-  h1:first-child {
-    display: none; // Hide title, we'll show it in content
-  }
-}
-
-// Intro paragraph
-.intro {
-  margin-bottom: 2rem;
-
-  p {
-    font-size: 1rem;
-    line-height: 1.8;
-  }
+// Article styling - hide auto-generated title
+article > h1:first-child {
+  display: none;
 }
 
 // Code blocks
@@ -243,10 +251,47 @@ blockquote {
   color: var(--gray);
 }
 
-// Mobile adjustments
-@media (max-width: 600px) {
+// Folder listing pages - clean up
+.page-listing {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--lightgray);
+  }
+}
+
+// Mobile - stack layout
+@media (max-width: 800px) {
   .page {
     padding: 2rem 1rem;
+  }
+
+  .page > #quartz-body {
+    flex-direction: column !important;
+    gap: 1rem;
+  }
+
+  .sidebar.left {
+    position: relative;
+    top: 0;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem !important;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--lightgray);
+    order: 1;
+    height: auto;
+  }
+
+  .center {
+    order: 2;
+    max-width: 100%;
   }
 
   .post-list li {
